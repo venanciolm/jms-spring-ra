@@ -18,8 +18,11 @@
 		<maven-bundle-plugin>6.0.0</maven-bundle-plugin>
 		<maven-javadoc-plugin>2.10.3</maven-javadoc-plugin>
 		<maven-source-plugin>2.4</maven-source-plugin>
-		<maven-release-plugin>2.5.3</maven-release-plugin>
-		<maven-deploy-plugin>2.8.2</maven-deploy-plugin>
+		<!-- Posible actualización de plugins para propagar performRelease=true (maven 3.9.x) -->
+		<maven-release-plugin>3.1.1</maven-release-plugin>
+        <maven-deploy-plugin>3.1.4</maven-deploy-plugin>
+		<!-- <maven-release-plugin>2.5.3</maven-release-plugin>-->
+		<!-- <maven-deploy-plugin>2.8.2</maven-deploy-plugin>-->
 		<central-publishing-maven-plugin>0.8.0</central-publishing-maven-plugin>
 		<maven-gpg-plugin>3.2.8</maven-gpg-plugin>
 		<!-- -->
