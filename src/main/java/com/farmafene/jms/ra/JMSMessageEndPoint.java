@@ -69,6 +69,12 @@ public class JMSMessageEndPoint implements MessageEndpoint, MessageListener {
 			} catch (IllegalStateException e) {
 				LOGGER.error("beforeDelivery(KO, Method: {}).begin()", method, e);
 				throw new ResourceException(e);
+			} catch (Exception e) {
+				LOGGER.error("beforeDelivery(KO, Method: {}).begin()", method, e);
+				throw new ResourceException(e);
+			} catch (Throwable e) {
+				LOGGER.error("beforeDelivery(KO, Method: {}).begin()", method, e);
+				throw new ResourceException(e);
 			}
 			try {
 				if (this.transactionManager.getTransaction() != null) {
@@ -86,6 +92,12 @@ public class JMSMessageEndPoint implements MessageEndpoint, MessageListener {
 				LOGGER.error("beforeDelivery(KO, Method: {}).enlistResource(..)", method, e);
 				throw new ResourceException(e);
 			} catch (SystemException e) {
+				LOGGER.error("beforeDelivery(KO, Method: {}).enlistResource(..)", method, e);
+				throw new ResourceException(e);
+			} catch (Exception e) {
+				LOGGER.error("beforeDelivery(KO, Method: {}).enlistResource(..)", method, e);
+				throw new ResourceException(e);
+			} catch (Throwable e) {
 				LOGGER.error("beforeDelivery(KO, Method: {}).enlistResource(..)", method, e);
 				throw new ResourceException(e);
 			}
@@ -113,6 +125,10 @@ public class JMSMessageEndPoint implements MessageEndpoint, MessageListener {
 					} catch (IllegalStateException e) {
 						LOGGER.error("onMessage(KO, Message: {})", message, th);
 					} catch (SystemException e) {
+						LOGGER.error("onMessage(KO, Message: {})", message, th);
+					} catch (Exception e) {
+						LOGGER.error("onMessage(KO, Message: {})", message, th);
+					} catch (Throwable e) {
 						LOGGER.error("onMessage(KO, Message: {})", message, th);
 					}
 				}
@@ -195,6 +211,12 @@ public class JMSMessageEndPoint implements MessageEndpoint, MessageListener {
 				LOGGER.error("afterDelivery()", e);
 				throw new ResourceException(e);
 			} catch (HeuristicRollbackException e) {
+				LOGGER.error("afterDelivery()", e);
+				throw new ResourceException(e);
+			} catch (Exception e) {
+				LOGGER.error("afterDelivery()", e);
+				throw new ResourceException(e);
+			} catch (Throwable e) {
 				LOGGER.error("afterDelivery()", e);
 				throw new ResourceException(e);
 			}
